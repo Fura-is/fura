@@ -19,9 +19,9 @@ NAV_PATHS = ['/bilaforgun', '/um-furu', '/furuflis', '/umhverfisstefna']
 META = {
  'index.html': {
    'en': ("Fura — Metal Recycling &amp; Scrap Metal | Hafnarfjörður &amp; Akureyri",
-          "Fura buys scrap metal — iron, aluminium, copper, brass, lead and more. We collect containers in the capital area, Akureyri and nearby — over 40 years' experience since 1981."),
+          "Fura buys scrap metal — iron, aluminium, copper, brass, lead and more. We also accept tyres for recycling. We collect containers in the capital area, Akureyri and nearby — over 40 years' experience since 1981."),
    'pl': ("Fura — Recykling metali i skup złomu | Hafnarfjörður i Akureyri",
-          "Fura skupuje złom — żelazo, aluminium, miedź, mosiądz, ołów i inne metale. Podstawiamy kontenery w regionie stołecznym, Akureyri i okolicach — ponad 40 lat doświadczenia od 1981 roku."),
+          "Fura skupuje złom — żelazo, aluminium, miedź, mosiądz, ołów i inne metale. Przyjmujemy również opony do recyklingu. Podstawiamy kontenery w regionie stołecznym, Akureyri i okolicach — ponad 40 lat doświadczenia od 1981 roku."),
  },
  'bilaforgun.html': {
    'en': ("Scrap your car — Car recycling at Fura | 40,000 ISK until the New Year",
