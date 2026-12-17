@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fura — Metal Recycling &amp; Scrap Metal | Hafnarfjörður &amp; Akureyri</title>
   <meta name="description" content="Fura buys scrap metal — iron, aluminium, copper, brass, lead and more. We also accept tyres for recycling. We collect containers in the capital area, Akureyri and nearby — over 40 years' experience since 1981." />
-  <meta name="keywords" content="málmendurvinnsla, endurvinnsla, járn, ál, kopar, messing, blý, ryðfrítt stál, kaplar, rafgeymar, hjólbarðar, dekk, dekkjaendurvinnsla, bílaförgun, gámar, Hafnarfjörður, Akureyri, Ísland, Fura" />
+  <meta name="keywords" content="málmendurvinnsla, endurvinnsla, járn, ál, kopar, messing, blý, ryðfrítt stál, kaplar, rafgeymar, hjólbarðar, dekk, dekkjaendurvinnsla, timbur, vörubretti, umbúðatimbur, bílaförgun, gámar, Hafnarfjörður, Akureyri, Ísland, Fura" />
   <meta name="author" content="Fura Málmendurvinnsla ehf." />
   <meta name="google-site-verification" content="2MVauOI2GE429RhF6volmQhEimFZiJslqzEC27REkXg" />
   <link rel="canonical" href="https://fura.is/en/" />
@@ -1808,10 +1808,34 @@
     }
       .lang-dd-menu a.lang-opt { text-decoration: none; }
   
-    /* ===== Hvítt nav + aðal-logo (FURA + MÁLMENDURVINNSLA) — Option A ===== */
+    /* ===== Hvítt nav + silfur-króm logo (sama tækni og bilaforgun.is) ===== */
     nav { background:#ffffff; border-bottom:1px solid rgba(20,16,13,0.09); backdrop-filter:none; -webkit-backdrop-filter:none; }
-    .nav-logo img { height:54px; width:auto; filter:none; }
-    .nav-logo-sub { display:none; }   /* MÁLMENDURVINNSLA er hluti af logo-myndinni */
+    .nav-logo { position: relative; display: block; }
+    .nav-logo img { display: none; }
+    .nav-logo-sub { display:none; }
+    .nav-logo::before {
+      content: "";
+      display: block;
+      width: 140px;
+      height: 60px;
+      background: linear-gradient(180deg, #3a3d44 0%, #6e7580 38%, #2d3038 52%, #5a6068 70%, #4a5260 100%);
+      -webkit-mask: url("/fura-logo-white.png?v=1") center / contain no-repeat;
+      mask: url("/fura-logo-white.png?v=1") center / contain no-repeat;
+    }
+    .nav-logo::after {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.9) 50%, transparent 60%) no-repeat;
+      background-size: 300% 100%;
+      background-position: 150% 0;
+      animation: fura-chrome-glint 4.2s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+    .nav-logo:hover::after { animation-duration: 1.4s; }
+    @keyframes fura-chrome-glint {
+      0% { background-position: 150% 0; }
+      35%, 100% { background-position: -50% 0; }
+    }
     .nav-links a { color:#14100d; }
     .nav-links a:hover, .nav-links a.active { color:#0036d4; }
     .nav-links a.active::after { background:#0036d4; }
@@ -1846,7 +1870,7 @@
       <li><a href="/en/furuflis" class="nav-ff"><img src="/furuflis-logo-dark.png" alt="Furuflís" /></a></li>
       <li><a href="#samband" class="nav-cta" data-en="Contact" data-pl="Kontakt">Contact</a></li>
     </ul>
-                                                                    <div class="lang-dd" aria-label="Tungumál / Language">
+                                                                                <div class="lang-dd" aria-label="Tungumál / Language">
       <button type="button" class="lang-dd-btn" aria-haspopup="true" aria-expanded="false">
         <span class="lang-dd-cur">English</span>
         <svg class="lang-dd-caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2373,6 +2397,7 @@ c-38 -39 -41 -39 -90 -33 -28 4 -61 13 -73 21 -19 13 -25 12 -56 -7 -34 -21
     <button class="chip" data-target="kaplar" data-en="Cables" data-pl="Kable">Cables</button>
     <button class="chip" data-target="rafgeymar" data-en="Batteries" data-pl="Akumulatory">Batteries</button>
     <button class="chip" data-target="hjolbardar" data-en="Tyres" data-pl="Opony">Tyres</button>
+    <button class="chip" data-target="timbur" data-en="Timber" data-pl="Drewno">Timber</button>
   </div>
 
   <div class="metal-display">
@@ -2454,6 +2479,14 @@ c-38 -39 -41 -39 -90 -33 -28 4 -61 13 -73 21 -19 13 -25 12 -56 -7 -34 -21
       <div class="metal-text">
         <h3 data-en="Tyres" data-pl="Opony">Tyres</h3>
         <p data-en="We accept most types of tyres from vehicles and machinery and take care of recycling them." data-pl="Przyjmujemy większość rodzajów opon z pojazdów i maszyn i zajmujemy się ich recyklingiem.">We accept most types of tyres from vehicles and machinery and take care of recycling them.</p>
+      </div>
+    </div>
+    <div class="metal-pane" data-pane="timbur">
+      <button type="button" class="metal-summary" data-en="Timber" data-pl="Drewno" aria-expanded="false">Timber</button>
+      <div class="metal-image" style="background-image: url('/timbur.jpg');"></div>
+      <div class="metal-text">
+        <h3 data-en="Timber" data-pl="Drewno">Timber</h3>
+        <p data-en="Fura accepts clean packaging timber and pallets for recycling. We do not accept painted timber or anything else." data-pl="Fura przyjmuje czyste drewno opakowaniowe i palety do recyklingu. Nie przyjmujemy drewna malowanego ani innego.">Fura accepts clean packaging timber and pallets for recycling. We do not accept painted timber or anything else.</p>
       </div>
     </div>
   </div>
