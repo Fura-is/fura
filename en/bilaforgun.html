@@ -436,6 +436,21 @@
 </head>
 <body>
 
+<div id="page-enter" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;background:var(--blue);opacity:1;pointer-events:none;transition:opacity .5s ease;"></div>
+<script>
+  (function(){
+    var p = document.getElementById('page-enter');
+    var c = null; try { c = sessionStorage.getItem('fura-grow'); } catch(_){}
+    if (!c) { if (p) p.remove(); return; }
+    try { sessionStorage.removeItem('fura-grow'); } catch(_){}
+    p.style.background = c;
+    window.addEventListener('load', function(){
+      requestAnimationFrame(function(){ p.style.opacity = '0'; });
+      setTimeout(function(){ if (p) p.remove(); }, 650);
+    });
+  })();
+</script>
+
 <!-- NAV -->
 <nav>
   <div class="nav-top">
@@ -451,7 +466,7 @@
       <li><a href="/en/furuflis" class="nav-ff"><img src="/furuflis-logo-dark.png" alt="Furuflís" /></a></li>
       <li><a href="/en/#samband" class="nav-cta" data-en="Contact" data-pl="Kontakt">Contact</a></li>
     </ul>
-                                                                                        <div class="lang-dd" aria-label="Tungumál / Language">
+                                                                                            <div class="lang-dd" aria-label="Tungumál / Language">
       <button type="button" class="lang-dd-btn" aria-haspopup="true" aria-expanded="false">
         <span class="lang-dd-cur">English</span>
         <svg class="lang-dd-caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>

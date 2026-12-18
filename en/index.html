@@ -1870,7 +1870,7 @@
       <li><a href="/en/furuflis" class="nav-ff"><img src="/furuflis-logo-dark.png" alt="Furuflís" /></a></li>
       <li><a href="#samband" class="nav-cta" data-en="Contact" data-pl="Kontakt">Contact</a></li>
     </ul>
-                                                                                <div class="lang-dd" aria-label="Tungumál / Language">
+                                                                                        <div class="lang-dd" aria-label="Tungumál / Language">
       <button type="button" class="lang-dd-btn" aria-haspopup="true" aria-expanded="false">
         <span class="lang-dd-cur">English</span>
         <svg class="lang-dd-caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2789,6 +2789,46 @@ c-38 -39 -41 -39 -90 -33 -28 4 -61 13 -73 21 -19 13 -25 12 -56 -7 -34 -21
     document.querySelectorAll('.lang-dd .lang-opt').forEach(o =>
       o.addEventListener('click', () => setTimeout(type, 0))
     );
+  })();
+</script>
+
+<style>
+  .grow-overlay { position: fixed; z-index: 99998; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; will-change: top, left, width, height; transition: top .55s cubic-bezier(.65,0,.35,1), left .55s cubic-bezier(.65,0,.35,1), width .55s cubic-bezier(.65,0,.35,1), height .55s cubic-bezier(.65,0,.35,1), border-radius .55s cubic-bezier(.65,0,.35,1); }
+  .grow-overlay span { font-weight: 600; white-space: nowrap; transition: opacity .25s ease; }
+  @media (prefers-reduced-motion: reduce) { .grow-overlay { display: none; } }
+</style>
+<script>
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('a.bilaf-more-btn, a.promo-btn').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        var href = btn.getAttribute('href');
+        if (!href || reduce || e.metaKey || e.ctrlKey || e.shiftKey || btn.target === '_blank') return;
+        e.preventDefault();
+        var r = btn.getBoundingClientRect();
+        var cs = getComputedStyle(btn);
+        var bg = cs.backgroundColor, fg = cs.color, radius = cs.borderRadius;
+        var ov = document.createElement('div');
+        ov.className = 'grow-overlay';
+        ov.style.top = r.top + 'px'; ov.style.left = r.left + 'px';
+        ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px';
+        ov.style.background = bg; ov.style.borderRadius = radius;
+        var label = document.createElement('span');
+        label.textContent = btn.textContent.trim(); label.style.color = fg;
+        ov.appendChild(label); document.body.appendChild(ov);
+        try { sessionStorage.setItem('fura-grow', bg); } catch(_){}
+        ov.getBoundingClientRect();
+        requestAnimationFrame(function(){
+          ov.style.top = '0px'; ov.style.left = '0px';
+          ov.style.width = window.innerWidth + 'px'; ov.style.height = window.innerHeight + 'px';
+          ov.style.borderRadius = '0px'; label.style.opacity = '0';
+        });
+        var done = false;
+        function go(){ if (done) return; done = true; window.location.href = href; }
+        ov.addEventListener('transitionend', function(ev){ if (ev.propertyName === 'width' || ev.propertyName === 'height') go(); });
+        setTimeout(go, 750);
+      });
+    });
   })();
 </script>
 
