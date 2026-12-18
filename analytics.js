@@ -81,7 +81,9 @@
       '#fura-cc{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1a1512;color:#fff;' +
       'padding:1rem 5%;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;justify-content:center;' +
       "font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;" +
-      'box-shadow:0 -4px 24px rgba(0,0,0,.25);animation:fura-cc-up .35s ease}' +
+      'box-shadow:0 -4px 24px rgba(0,0,0,.25);animation:fura-cc-up .35s ease;' +
+      'transition:transform .45s cubic-bezier(.4,0,.2,1)}' +
+      '#fura-cc.fura-cc-hide{transform:translateY(110%)}' +
       '@keyframes fura-cc-up{from{transform:translateY(100%)}to{transform:translateY(0)}}' +
       '#fura-cc p{margin:0;font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.85);max-width:720px}' +
       '#fura-cc .fura-cc-btns{display:flex;gap:.65rem;flex-shrink:0}' +
@@ -92,7 +94,7 @@
       '#fura-cc .fura-no:hover{border-color:#fff}' +
       '@media(max-width:600px){#fura-cc{flex-direction:column;gap:.85rem;text-align:center}' +
       '#fura-cc .fura-cc-btns{width:100%}#fura-cc button{flex:1}}' +
-      '@media(prefers-reduced-motion:reduce){#fura-cc{animation:none}}';
+      '@media(prefers-reduced-motion:reduce){#fura-cc{animation:none;transition:none}}';
     document.head.appendChild(css);
 
     var bar = document.createElement('div');
@@ -117,7 +119,17 @@
     accept.textContent = text.ok;
 
     function close() {
-      if (bar.parentNode) bar.parentNode.removeChild(bar);
+      if (!bar.parentNode) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { bar.parentNode.removeChild(bar); return; }
+      var done = false;
+      function rm() { if (done) return; done = true; if (bar.parentNode) bar.parentNode.removeChild(bar); }
+      // Cancel the appear animation so the transform transition is free to run (animations outrank transitions on the same property).
+      bar.style.animation = 'none';
+      bar.getBoundingClientRect();
+      bar.addEventListener('transitionend', function (e) { if (e.propertyName === 'transform') rm(); });
+      requestAnimationFrame(function () { bar.classList.add('fura-cc-hide'); });
+      setTimeout(rm, 700);
     }
 
     decline.addEventListener('click', function () {
