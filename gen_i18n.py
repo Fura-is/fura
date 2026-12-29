@@ -24,10 +24,10 @@ META = {
           "Fura skupuje złom — żelazo, aluminium, miedź, mosiądz, ołów i inne metale. Przyjmujemy również opony do recyklingu. Podstawiamy kontenery w regionie stołecznym, Akureyri i okolicach — ponad 40 lat doświadczenia od 1981 roku."),
  },
  'bilaforgun.html': {
-   'en': ("Scrap your car — Car recycling at Fura | 40,000 ISK until the New Year",
-          "Need to scrap an old car? Fura handles car scrapping in Hafnarfjörður and Akureyri. Complete the deregistration with electronic ID and get 40,000 ISK until the New Year."),
-   'pl': ("Zezłomuj auto — Złomowanie aut w Furze | 40 000 ISK do Nowego Roku",
-          "Chcesz zezłomować stare auto? Fura zajmuje się złomowaniem aut w Hafnarfjörður i Akureyri. Dokończ wyrejestrowanie podpisem elektronicznym i otrzymaj 40 000 ISK do Nowego Roku."),
+   'en': ("Scrap your car — Car recycling at Fura | 40,000 ISK for your car",
+          "Need to scrap an old car? Fura handles car scrapping in Hafnarfjörður and Akureyri. Complete the deregistration with electronic ID and get 40,000 ISK for your car."),
+   'pl': ("Zezłomuj auto — Złomowanie aut w Furze | 40 000 ISK za Twoje auto",
+          "Chcesz zezłomować stare auto? Fura zajmuje się złomowaniem aut w Hafnarfjörður i Akureyri. Dokończ wyrejestrowanie podpisem elektronicznym i otrzymaj 40 000 ISK za swoje auto."),
  },
  'furuflis.html': {
    'en': ("Furuflís — Eco-friendly wood chips for stables &amp; riding arenas | Fura",
